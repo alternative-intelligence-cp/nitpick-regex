@@ -1,0 +1,51 @@
+// expect-error: NITPICK-TYPE-104
+// expect-error-at: 22:25
+// expect-error: NITPICK-TYPE-104
+// expect-error-at: 23:19
+//
+// SHAPE 2 OF `tests/unit/sparseset_alias_swap.npk`, REFUSED: TWO `SparseSet` FIELDS SWAPPED BY THREE
+// `move`s THROUGH A POINTER -- the swap `ENGINES.md` R-5 draws (RX-161) of the `Cache` R-10 holds them in. At compiler `84f79d41`
+// `move` takes an owning place and a place through a plain pointer stands nearest storage whose owner
+// is not this frame (D-065, DEF-416): `NITPICK-TYPE-104` at the second and third `move`. Three other
+// spellings are `NITPICK-MOVE-001` (`meta/roadmap/0.3/0.3.0a.md` section 1.5). RULED (A), PD-196.
+// OPEN QUESTION for 0.7.0: how the engine holds two sets -- `meta/OPEN_QUESTIONS.md` O-E1.
+mod:sparseset_field_swap_refused;
+
+use "../../src/core/sparseset.npk".*;
+
+struct:Cache = {
+    SparseSet:cur;
+    SparseSet:nxt;
+};
+
+func:flip = NIL(Cache->:c) never fails {
+    SparseSet:t = move(c.cur);
+    c.cur = move(c.nxt);
+    c.nxt = move(t);
+    pass NIL;
+};
+
+func:main = int32(cstring[]:_~argv) {
+    Cache:c = Cache{ cur: raw sset_init(8i64), nxt: raw sset_init(8i64) };
+    drop flip(@c);
+    drop sset_free(@c.cur);
+    drop sset_free(@c.nxt);
+    exit 0i32;
+};
+
+func:failsafe = int32(Error:e) {
+    pick (e) {
+        (HeapBadRequest)    { exit 91i32; },
+        (HeapOom)           { exit 92i32; },
+        (IntOverflow)       { exit 93i32; },
+        (OutOfBounds)       { exit 94i32; },
+        (Unreachable)       { exit 95i32; },
+        (WildLeak)          { exit 96i32; },
+        (StackExhausted)    { exit 106i32; },
+        (MachineFault)      { exit 107i32; },
+        (DecreasesViolated) { exit 108i32; },
+        (LimitViolated)     { exit 109i32; },
+        (*)                 { exit 99i32; }
+    }
+    exit 9i32;
+};

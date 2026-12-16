@@ -977,6 +977,8 @@ movemask intrinsic, which is a better request than a speculative one.
 
 ### The API
 
+- **O-E1 — how the Pike VM holds its two `SparseSet`s, since two fields swapped through a pointer is refused (PD-196, 2026-12-16).** `ENGINES.md` R-10 draws the `Cache` that holds the two sets, and R-5 (its RX-161 note) draws their swap, `cur` and `nxt` flipped by three `move`s through a pointer; at `84f79d41` that is `NITPICK-TYPE-104` (`tests/rejection/sparseset_field_swap_refused.npk`), and the by-value, `pass Cache{…}` and `swap2(move, move)` re-spellings are `NITPICK-MOVE-001`. **Decided by 0.7.0**, which should measure first: a `SparseSet[2]` and a flipping index (compiled and exited 0 once in scratch at `84f79d41`), a `Cache` of locals, or the compiler's wording on a swap of owners through a pointer. Recommendation: the array. *Open because it is a design choice of the engine cycle, not data.*
+  The search path must not call `bytes_extend` unless `Bytes`' invariant (`0 <= len <= buf.len`) holds: S-26's check there is a trap, dead while it holds (RX-061 as ruled by top_14, 2026-12-16).
 - **O-A1 — whether `Matches` implements the prelude `Iterator` trait or only
   exposes `matches_next`.** *Probe 12 has reported, and the question changed
   shape.* The trait **can** be implemented on a struct holding a `Regex->`

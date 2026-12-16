@@ -1,4 +1,4 @@
-// expect-error: NITPICK-BORROW-009
+// expect-error: NITPICK-TYPE-117
 //
 // PROBE 12b — `for … in` OVER A STRUCT THAT HOLDS A BORROW IS REFUSED.
 //
@@ -19,6 +19,15 @@
 // consume the pattern it iterates with. So the only `Matches` this library can
 // have is exactly the one `for` will not drive, and the trait's ergonomic
 // argument evaporates. The explicit `next` form in `probe12` is the driver.
+//
+// *(2026-12-16, cycle 0.3.0a -- PD-194, rule 177: RE-BASELINED, NOT RE-SPELT. At compiler `84f79d41` the
+// head of this `for` is refused first, `NITPICK-TYPE-117`: "`Matches` is an `Iterator`, and a
+// `for` walks only a range, a slice or an array (D-377)" -- a `for` over ANY `Iterator` -- so this file
+// no longer reaches the `NITPICK-BORROW-009` quoted above, which stays as `950bb1d` said it. The claim
+// the file holds is unchanged and stronger: no `for` drives this library's `Matches`, whatever it
+// borrows, and `probe12`'s explicit `next` is the driver. What it no longer separates is a
+// borrow-holding `Matches` from any other `Iterator`. BORROW-009 is reachable at `84f79d41` by its own
+// faces, none of them a `for` head.)*
 mod:probe12b_for_over_borrow_refused;
 
 struct:Match = { int64:lo; int64:hi; };
@@ -54,7 +63,7 @@ func:main = int32(cstring[]:_~argv) {
     Matches:it = Matches{ re: @p, hay: hay, at: 0i64 };
 
     int64:count = 0i64;
-    for (Match:m in it) {            // <-- NITPICK-BORROW-009
+    for (Match:m in it) {            // <-- NITPICK-TYPE-117 (PD-194, rule 177; was NITPICK-BORROW-009 at 950bb1d)
         count = count + m.lo;
     }
     if (count != 7i64) { exit 10i32; }

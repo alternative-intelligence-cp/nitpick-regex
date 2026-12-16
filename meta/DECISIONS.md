@@ -6839,6 +6839,14 @@ then, and the first comparison takes the derive by default, its cost unpriced.
 
 ## Cycle 0.3.0a — the adoption of compiler `84f79d41`
 
+### RX-249 — the order: the old-pin commit first, then the pin moves, and `bytes.npk`'s two lines edited at the new pin only
+
+**2026-12-16, cycle 0.3.0a (the plan's PD-191, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules.
+
+**The decision.** **The order: the old-pin commit (step 1) first, then the pin moves (step 2).** `bytes.npk`'s two lines are edited at the new pin only.
+
+*Alternatives declined:* *All in one commit at the new pin* — loses the old compiler's word that the probes' spellings and `vec_unit`'s code change no answer (§1.3: `bytes.npk` alone cannot be asked of it). *A spelling both pins accept for `bytes.npk`* — none exists (§1.3). *Writing `b.buf.ptr =>! wild uint8->` to keep one spelling* — the crossing asserts what the header's own element access checks; the live rules name `b.buf[i]` the right one (§4 l.1752–1753).
+
 ### RX-250 — the three probes' wild reads and stores spelt by the crossings, at the old pin
 
 **2026-12-16, cycle 0.3.0a (the plan's PD-192, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules.
@@ -6854,3 +6862,27 @@ then, and the first comparison takes the derive by default, its cost unpriced.
 **The decision.** **`vec_unit.npk:167`'s assertion exits `13i32`** (the lowest free code below 91 in this file above its first group), `110` left to `StaleHandle`.
 
 *Alternatives declined:* *`89`/`90`* — `PLAYBOOK.md` §2 item 8: those codes already meant other things in other repositories. *Moving 110–114 whole* — only 110 collides; the rest is churn. *Naming `StaleHandle`'s arm here* — this tree makes no arena, so REACH-002 does not ask it (live rules l.308).
+
+### RX-252 — `probe12b` re-baselined under rule 177: its expectation is `NITPICK-TYPE-117`, and its `for` stays
+
+**2026-12-16, cycle 0.3.0a (the plan's PD-194, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules.
+
+**The decision.** **`probe12b` is RE-BASELINED under rule 177 (Addendum D, live rules l.2147–2160): its `expect-error` is `NITPICK-TYPE-117`**, its file name kept, a dated paragraph added to its header (the `950bb1d` diagnostic stays, with the pin's line quoted beside it), and a dated note to each prose line §1.9 lists: `for` over *any* `Iterator` is refused at the head now (D-377). **Q2 is RULED (Addendum E): `NITPICK-BORROW-009` IS reachable at `84f79d41`** — by §1's five faces (live rules l.41–43) and §3's DEF-645, DEF-692, DEF-739 — **but not by a `for` head**, so the probe does not reach it; the question this plan carried to management is answered and PD-194's earlier clause is struck. **Why re-baseline and not re-spell**: the probe's claim is *"a `for` over this library's `Matches` is refused"* (its title, and `O-A1`'s argument that no `for` can drive `Matches`); the refusal is still there and now stronger, and a re-spelling to a BORROW-009 face (calling `next` through a pointer binding, live rules l.1699; a getter or wrapper road, l.42) would drop the `for` loop and measure a different claim. The control of rule 177 (c) holds: the file still contains `for (Match:m in it)` (`command grep -c 'for (Match:m in it)'` is 1). Measured: `NITPICK-TYPE-117 …:57:5` alone at `84f79d41`, as the `2e1cb4a`/`84f79d41` census shows; the one place the old distinction is lost is that the probe no longer separates a borrow-holding `Matches` from any other `Iterator` (a dated line says so).
+
+*Alternatives declined:* *Re-spelling to one of BORROW-009's faces* — declined for the reason beside it; if a probe of BORROW-009's own is wanted for this library it is a new file with its own claim, and none is asked. *Dropping the probe* — it still holds `O-A1`'s argument. *Leaving the expectation* — the file is red (exit 1 with TYPE-117, B-7's code-set equality).
+
+### RX-253 — `vec_owning_get_moves_out` names five `NITPICK-TYPE-107`, and every line below the edit is renumbered
+
+**2026-12-16, cycle 0.3.0a (the plan's PD-195, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules.
+
+**The decision.** **`vec_owning_get_moves_out`'s header names five `NITPICK-TYPE-107`**, at the call sites the compiler reports — 57:20, 60:31, 61:30, 62:20, 63:25 *as the file stands* — **and every `expect-error-at` line below the edit is renumbered by the lines the edit added.**
+
+*Alternatives declined:* *Three* (the dispatch and the live rules' l.1850: 57:20, 62:20, 63:25) — those count the sites 177d2n2 *added*; against `c9baa9e` there are five, and the harness fails a report no expectation names (B-7; measured: `reported NITPICK-TYPE-107, which no expectation names`). *Leaving the header* — the fixture is red.
+
+### RX-254 — the swap's second shape is a rejection fixture: `sparseset_alias_swap` keeps shape 1, `SAFETY.md`'s row and `ENGINES.md` R-5 are corrected, the engine question is open
+
+**2026-12-16, cycle 0.3.0a (the plan's PD-196, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules. **One reading corrected at the rebuild**: `ENGINES.md` R-10 states no swap and is left as it stands — the `Cache` it describes *holds* both `SparseSet`s — and the swap of the `Cache`'s two fields by three `move`s through a pointer is R-5's (its RX-161 note); the text below says "R-5 and R-10 are corrected" as the plan wrote it, and it is R-5 that was annotated.
+
+**The decision.** **RULED (A) by top_14, 2026-12-16 00:04** (`$WB/.internal/landing/r84L/t14_pd196_50.txt`, sha256 `03434a31d8048f06…`): **`tests/unit/sparseset_alias_swap.npk` keeps shape 1 (three locals) and exits 0 again; shape 2 moves to the new rejection fixture `tests/rejection/sparseset_field_swap_refused.npk` expecting `NITPICK-TYPE-104` at its two sites; `meta/specs/SAFETY.md` l.757's row and `ENGINES.md` R-5 and R-10 are corrected to say what compiles at `84f79d41` — by this numbered decision, in the same commit (RX-002: a specification is amended by a decision, never by a comment) — and the engine question is an open question in `meta/OPEN_QUESTIONS.md` (`step2.py` writes it), handed to 0.7.0 and naming the fixture.** Step 2's branch is this text and not a conditional.
+
+*Alternatives declined:* **(B)** re-spell shape 2 as a double buffer — decides an engine design in an adoption (the scratch measurement: a `SparseSet[2]` and a flipping index, compiled and exited 0 once and is given to the engine's open question as a lead, not taken). **(C)** leave the unit red — a known cause.

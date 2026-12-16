@@ -192,7 +192,7 @@ pub func:bytes_get = uint8(Bytes->:b, int64:i) never fails {
 pub func:bytes_set = NIL(Bytes->:b, int64:i, uint8:x) never fails {
     if (i < 0i64)     { drop vec_oob(i); }
     if (i >= b.len)   { drop vec_oob(i); }
-    b.buf.ptr[i] = x;
+    b.buf[i] = x;
     pass NIL;
 };
 
@@ -201,7 +201,7 @@ pub func:bytes_set = NIL(Bytes->:b, int64:i, uint8:x) never fails {
 // obligation: never fails ensures b.len == old(b.len) + 1i64
 pub func:bytes_push = NIL(Bytes->:b, uint8:x) never fails {
     drop bytes_reserve(b, 1i64);
-    b.buf.ptr[b.len] = x;
+    b.buf[b.len] = x;
     b.len = b.len + 1i64;
     pass NIL;
 };
