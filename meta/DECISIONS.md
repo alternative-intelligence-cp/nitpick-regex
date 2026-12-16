@@ -6836,3 +6836,21 @@ operands, child indices among them (H-3), where the dump writes the tree; **a ha
 trees** — a second definition of equality beside the dump's, by which RX-235 defines structural equality, free to drift
 from it; **left open to the cycle that first compares two HIRs** — the README's *"No open questions"* stays false until
 then, and the first comparison takes the derive by default, its cost unpriced.
+
+## Cycle 0.3.0a — the adoption of compiler `84f79d41`
+
+### RX-250 — the three probes' wild reads and stores spelt by the crossings, at the old pin
+
+**2026-12-16, cycle 0.3.0a (the plan's PD-192, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules.
+
+**The decision.** **The three probes' spellings of §1.4**, made at the old pin: `probe03` 111 by `=>! OwningGroup`, 164–166 by the address crossing; `probe11` 252 by `(@x) =>! ByteSet->`; `probe07` 151 by `string_from_bytes(v.ptr, v.len)`.
+
+*Alternatives declined:* the table's right-hand column, one by one. *Dropping a probe line* — each line is the probe's assertion (an element survives reallocation, a mutation reaches the stored element, `.ptr` exists). *Crossing the owning value by copy* — declined for the reason in §1.4, unless the address form fails at run.
+
+### RX-251 — `vec_unit.npk`'s assertion exits `13i32`, and `110` is left to `StaleHandle`
+
+**2026-12-16, cycle 0.3.0a (the plan's PD-193, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules.
+
+**The decision.** **`vec_unit.npk:167`'s assertion exits `13i32`** (the lowest free code below 91 in this file above its first group), `110` left to `StaleHandle`.
+
+*Alternatives declined:* *`89`/`90`* — `PLAYBOOK.md` §2 item 8: those codes already meant other things in other repositories. *Moving 110–114 whole* — only 110 collides; the rest is churn. *Naming `StaleHandle`'s arm here* — this tree makes no arena, so REACH-002 does not ask it (live rules l.308).

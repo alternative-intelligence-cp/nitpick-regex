@@ -108,7 +108,7 @@ struct:OwningGroup = {
 func:free_owning = NIL(Vec<OwningGroup>->:v) never fails {
     int64:i = 0i64;
     while (i < v.count) decreases v.count - i {
-        OwningGroup:owned = move(v.items[i]);
+        OwningGroup:owned = move(v.items[i]) =>! OwningGroup;
         discard(string_byte_length(owned.name));
         i = i + 1i64;
     }
@@ -161,9 +161,9 @@ func:main = int32(cstring[]:_~argv) {
 
     // The bodies survived two reallocations: `ralloc` moved the 24-byte string
     // headers without disturbing what they point at.
-    if (string_byte_length(o.items[0i64].name) != 4i64) { exit 32i32; }
-    if (string_byte_length(o.items[1i64].name) != 6i64) { exit 33i32; }
-    if (string_byte_length(o.items[2i64].name) != 4i64) { exit 34i32; }
+    if (string_byte_length((<-((@o.items[0i64]) =>! OwningGroup->)).name) != 4i64) { exit 32i32; }
+    if (string_byte_length((<-((@o.items[1i64]) =>! OwningGroup->)).name) != 6i64) { exit 33i32; }
+    if (string_byte_length((<-((@o.items[2i64]) =>! OwningGroup->)).name) != 4i64) { exit 34i32; }
 
     // A `string` is a 24-byte header — MEASURED, not reasoned from a slice's
     // 16 — so `OwningGroup` is 32 with padding, not 28. The block arithmetic is

@@ -164,7 +164,7 @@ func:main = int32(cstring[]:_~argv) {
         drop vec_push(@g, i);
         i = i + 1i32;
     }
-    if (g.count != 100000i64)                           { exit 110i32; }
+    if (g.count != 100000i64)                           { exit 13i32; }
     if (g.cap < 100000i64)                              { exit 111i32; }
     // The contents survived every reallocation, checked at both ends and in
     // the middle -- a `ralloc` that copied short would pass an end-only check.

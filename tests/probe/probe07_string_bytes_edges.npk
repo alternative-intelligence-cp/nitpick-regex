@@ -148,7 +148,7 @@ async func:main = int32(cstring[]:_~argv) {
     // `.ptr` exists and is readable. The library never dereferences it -- every
     // read goes through the bounds-checked index (D-070, `SAFETY.md` §5) -- but
     // it is what `string_from_bytes(ptr, len)` takes, so it is pinned here.
-    discard(v.ptr);
+    discard(string_from_bytes(v.ptr, v.len));
 
     // An empty view is legal and has length zero, which is the case every
     // engine hits on an empty haystack.

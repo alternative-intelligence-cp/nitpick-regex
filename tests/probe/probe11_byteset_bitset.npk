@@ -249,7 +249,7 @@ func:main = int32(cstring[]:_~argv) {
     if ((raw byteset_count(classes.items[1i64])) != 10i64)  { exit 56i32; }
 
     // And mutation THROUGH the array reaches the stored element.
-    drop byteset_add(@classes.items[1i64], 201u8);
+    drop byteset_add((@classes.items[1i64]) =>! ByteSet->, 201u8);
     if ((raw byteset_count(classes.items[1i64])) != 11i64)  { exit 57i32; }
 
     drop vec_free(@classes);
