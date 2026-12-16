@@ -6887,6 +6887,14 @@ then, and the first comparison takes the derive by default, its cost unpriced.
 
 *Alternatives declined:* **(B)** re-spell shape 2 as a double buffer — decides an engine design in an adoption (the scratch measurement: a `SparseSet[2]` and a flipping index, compiled and exited 0 once and is given to the engine's open question as a lead, not taken). **(C)** leave the unit red — a known cause.
 
+### RX-255 — CI at `84f79d41`: the commit and the derived emission row moved, and LLVM's asset held to its sha256 before it is unpacked, the cache key carrying the digest
+
+**2026-12-16, cycle 0.3.0a (the plan's PD-197, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules.
+
+**The decision.** **CI at `84f79d41`**: `NITPICK_COMMIT` the full sha; `NPKC_LL_SHA256`/`NPKC_LL_BYTES` the §1.9 row; `LLVM_TARBALL_SHA256` an env row, the install step downloading to a file, checking `sha256sum -c` and only then unpacking, the LLVM cache key carrying the digest; the cache comment at l.233 saying *commit and LLVM version*; the history paragraph one more dated entry; the digest filed at `meta/research/llvm-release-asset.md` and a row in `CURRENCY.md`. The pin bump is no decision (the workflow says so); the digest check is.
+
+*Alternatives declined:* *`nitpick-time`'s shape whole* — regex has no workbench-digest rows and this plan adds none. *The tarball unchecked, as now* — `curl … | tar` takes whatever the name serves, and the release is `"immutable": false`. *Hashing only the compiler's emission* — that holds the compiler, not LLVM.
+
 ### RX-256 — the subcycle is widened by the five mends: four `NITPICK-BORROW-011` sites take `=>! wild uint8->` and `parse_run` reads `p.c.src`
 
 **2026-12-16, cycle 0.3.0a (the plan's PD-198, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules.
