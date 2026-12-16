@@ -171,7 +171,10 @@ pub func:bytes_reserve = NIL(Bytes->:b, int64:need) never fails {
     while (nc < want) decreases want - nc { nc = nc * 2i64; }      // traps on overflow (D-210)
     buffer:bigger = buffer_new(nc);
     if (b.len > 0i64) {
-        discard(mcpy(bigger.ptr, b.buf.ptr, b.len));
+        // PD-198 (a1) -- the count `b.len` against BOTH headers `mcpy` reads, `b.buf` and `bigger`, and the
+        // crossings (D-223) inline below it; fails closed through `vec_oob`'s `OutOfBounds`. `SAFETY.md` S-26.
+        if ((b.len > b.buf.len) || (b.len > bigger.len)) { drop vec_oob(b.len); }
+        discard(mcpy(bigger.ptr =>! wild uint8->, b.buf.ptr =>! wild uint8->, b.len));
     }
     b.buf = move(bigger);
     pass NIL;
@@ -214,7 +217,12 @@ pub func:bytes_push = NIL(Bytes->:b, uint8:x) never fails {
 pub func:bytes_extend = NIL(Bytes->:b, fixed uint8[]:src) never fails {
     if (src.len <= 0i64) { pass NIL; }
     drop bytes_reserve(b, src.len);
-    discard(mcpy(#ptr_add<uint8>(b.buf.ptr, b.len), src.ptr, src.len));
+    // PD-198 (a1) -- the room `mcpy` writes into: the offset `b.len` is not below the header's start and
+    // `b.len + src.len` is not past its end, against `b.buf`'s header, DIRECTLY above the crossing (the reserve
+    // above is a call and sits above the check, not between); `src.ptr` is the slice's own header with its
+    // own `.len`. Fails closed through `OutOfBounds`. `SAFETY.md` S-26.
+    if ((b.len < 0i64) || (b.len + src.len > b.buf.len)) { drop vec_oob(src.len); }
+    discard(mcpy(#ptr_add<uint8>(b.buf.ptr =>! wild uint8->, b.len), src.ptr, src.len));
     b.len = b.len + src.len;
     pass NIL;
 };
@@ -439,5 +447,8 @@ pub func:bytes_put_uint = NIL(Bytes->:b, uint64:v) never fails {
 // primitive that handles the empty case correctly**, and that is the trade this
 // comment should have recorded the first time.
 pub func:bytes_copy_string = string(Bytes->:b) never fails {
-    pass string_concat("", string_from_bytes(b.buf.ptr, b.len));
+    // PD-198 (a1) -- the count `b.len` against the one header `string_from_bytes` reads, `b.buf`; `SAFETY.md` S-26.
+    // (A count below zero is the builtin's own trap, `OutOfBounds`, measured with this line absent.)
+    if (b.len > b.buf.len) { drop vec_oob(b.len); }
+    pass string_concat("", string_from_bytes(b.buf.ptr =>! wild uint8->, b.len));
 };

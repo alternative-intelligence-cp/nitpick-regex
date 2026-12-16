@@ -373,6 +373,34 @@ subtraction where the divisor is not a power of two. `tests/` may divide freely
 literals before scanning, because the file most likely to break such a check is
 the one that documents the rule.
 
+**Rule S-26 (PD-198, the live rules' Addendum E, D-223 and D-019) — a `=>! wild uint8->` in `src/` stands DIRECTLY under a
+runtime check of its count against every header the builtin reads, and the check fails CLOSED.** A header's `.ptr` enters
+a builtin's `wild` slot uncast only with that header's own `.len` as the count; `src/core/bytes.npk` hands `mcpy` and
+`string_from_bytes` a count that is `Bytes.len` or a sum with it, so each crossing *asserts* what the compiler does not
+check, and the assertion is made true by the statement above it. Four conditions, each read by line (`meta/roadmap/0.3/0.3.0a.md`
+§1.6's table): **(1)** the check is the crossing's neighbour in the same block — no call, write, `await` or loop head between
+them; **(2)** it fails closed, `drop vec_oob(…)`, the `OutOfBounds` trap that every consumer of `bytes.npk` already owes
+(measured: the arm set of a consumer is the same with and without the checks, and `OutOfBounds` is in it either way) — never an
+`Error`, which would be a second public identity (RX-060, S-8), and never a clamp that goes on; **(3)** the crossing is spelt
+inline as the builtin's argument, never stored in a local; **(4)** the row below names the check and a unit drives its failing
+branch.
+
+| crossing | the check, directly above it | a unit that drives the failing branch |
+|---|---|---|
+| `bytes_reserve`'s `mcpy(bigger.ptr, b.buf.ptr, b.len)` | `b.len` past `b.buf.len` or `bigger.len` | `bytes_check_reserve_past_header` (exit 94) |
+| `bytes_extend`'s `mcpy(#ptr_add<uint8>(b.buf.ptr, b.len), src.ptr, src.len)` | `b.len` below 0 or `b.len + src.len` past `b.buf.len` | `bytes_check_extend_negative_offset` (exit 94) |
+| `bytes_copy_string`'s `string_from_bytes(b.buf.ptr, b.len)` | `b.len` past `b.buf.len` | `bytes_check_copy_string_past_header` (exit 94) |
+
+A count outside a header cannot be reached through `bytes.npk`'s verbs (`len` is `sealed`, `buf` `hidden`), so the units reach it
+as a fault would: a `Mirror` struct of `Bytes`' two fields in order and the one crossing `(@b) =>! wild Mirror->`, after
+controls (47, 48: the mirror is `Bytes`' layout; 49: the same call, uncorrupted, returned). **Measured with the checks deleted**,
+the same three units exit 50 — the corruption goes unnoticed and the call returns — so each unit tells the check from its
+absence. Two disjuncts no unit separates, and why: `b.len > bigger.len` (never true: `nc >= want >= b.len` by the loop above it)
+and `b.len + src.len > b.buf.len` after `bytes_reserve` (the same predicate as the reserve's own, so never true once it has
+passed); both are kept because the rule asks the check to stand on its own beside the crossing. A negative count to
+`string_from_bytes` is the builtin's own `OutOfBounds` trap (measured with the check absent), so `bytes_copy_string` carries
+no lower-bound disjunct.
+
 ---
 
 ## 5. Bounds

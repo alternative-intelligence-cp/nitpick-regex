@@ -1,0 +1,52 @@
+// expect-exit: 94
+//
+// `Bytes` -- THE CHECK DIRECTLY ABOVE A `wild` CROSSING FAILS CLOSED: `bytes_extend`'s `mcpy`, an offset below the header's start.
+//
+// PD-198, `SAFETY.md` S-26: `src/core/bytes.npk`'s `bytes_extend` (its `mcpy`, offset `b.len`) crosses `b.buf.ptr` with `=>! wild uint8->`
+// (D-223, D-019) and asserts the count is inside the header's body; the check just above it is what makes
+// the assertion true, and it traps `OutOfBounds` (94, this file's arm) where it fails. A count outside a
+// header cannot be reached through `bytes.npk`'s own verbs (`len` is `sealed`, `buf` `hidden`), so this
+// file reaches it the way a fault would: `Mirror` is `Bytes`' two fields in their order, `(@b) =>! wild
+// Mirror->` is the one crossing, and the write through it is the corruption. 47 and 48 say the mirror
+// is `Bytes`' layout at `84f79d41` (a drift would make the write land elsewhere and the file pass for the
+// wrong reason); 49 says the control -- the same call, uncorrupted -- returned. One case per file: a
+// trapping call cannot be followed by an assertion in the same program.
+mod:bytes_check_extend_negative_offset;
+
+use "../../src/core/bytes.npk".*;
+
+struct:Mirror = {
+    buffer:buf;
+    int64:len;
+};
+
+func:main = int32(cstring[]:argv) {
+    Bytes:b = raw bytes_init(8i64);
+    drop bytes_push(@b, 65u8);
+    drop bytes_push(@b, 66u8);
+    wild Mirror->:m = (@b) =>! wild Mirror->;
+    if (m.len != (raw bytes_len(@b))) { exit 47i32; }
+    if (m.buf.len != (raw bytes_capacity(@b))) { exit 48i32; }
+    drop bytes_extend(@b, string_bytes("xy"));
+    if ((raw bytes_len(@b)) != 4i64) { exit 49i32; }
+    m.len = 0i64 - 1i64;                         // below the body's first byte
+    drop bytes_extend(@b, string_bytes("xy"));   // reserve passes (-1 + 2 fits), then the check traps
+    exit 50i32;                     // unreachable while the check exists
+};
+
+func:failsafe = int32(Error:e) {
+    pick (e) {
+        (HeapBadRequest)    { exit 91i32; },
+        (HeapOom)           { exit 92i32; },
+        (IntOverflow)       { exit 93i32; },
+        (OutOfBounds)       { exit 94i32; },
+        (Unreachable)       { exit 95i32; },
+        (WildLeak)          { exit 96i32; },
+        (StackExhausted)    { exit 106i32; },
+        (MachineFault)      { exit 107i32; },
+        (DecreasesViolated) { exit 108i32; },
+        (LimitViolated)     { exit 109i32; },
+        (*)                 { exit 99i32; }
+    }
+    exit 9i32;
+};
