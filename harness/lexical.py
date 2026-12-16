@@ -53,6 +53,12 @@ declared names as identifiers -- a parameter's, a field's and a variant's among 
 generic parameter's, a variadic's or a macro parameter's -- and `p_parse_import` is unchanged;
 `LEXICAL_REFERENCE.md` gains a note in §4, the keywords, stating the rule for every kind of name;
 `escapes.npk` and `num_width.npk` are unchanged. No span this module finds moved.)*
+*(2026-12-16, cycle 0.3.0a -- RX-257: AND AGAIN AT `84f79d41`. `lexer.npk` and `numeric.npk` differ in the compiler's
+DEF-190 (its landing 135): a numeral whose digit run ends in `_` is refused, `LEX-003`/`LEX-009`. `num_scan` and
+`num_width_of` are read here as before and DEF-190's refusal is not mirrored, because the compiler refuses such a numeral
+before any reading here matters and no source in this tree has one; `escapes.npk` is unchanged; `p_parse_import`'s hunk is
+the dotted single-name import, which no path import enters. The census at `84f79d41` finds 0 `PARSE` and `LEX` reports
+in 188 roots. No span this module finds moved.)*
 
   * THE TEXT IS BYTES. `read()` maps each byte to one character (latin-1), so every
     offset here is the compiler's byte offset, `\\n` (byte 10) is the only line end,
@@ -119,6 +125,7 @@ imports and the code the compiler would see at `c970483` and at `5fbaf4a`. Cases
 are BL-9's three routes through the whole runner.
 *(And at `7e91730`: the re-read above moved nothing it holds -- cycle 0.2.1a, RX-231.)*
 *(And at `c9baa9e`: nor there -- cycle 0.2.5a, RX-245.)*
+*(And at `84f79d41`: nor there -- cycle 0.3.0a, RX-257.)*
 """
 import os
 import re

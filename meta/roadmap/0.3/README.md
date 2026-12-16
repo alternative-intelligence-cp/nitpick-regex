@@ -27,17 +27,19 @@ design; recorded when chosen).
 - **The compiler's landings past the pin**, from 119 on, are not carried at `c9baa9e`: `0.3.0.md` names each by its
   commit, and a re-pin brings them as a subcycle of its own, in the order 0.2.1a's and 0.2.5a's adoptions kept — a
   rename the new pin needs made at the old pin first, then the pin moved (`../done/0.2/0.2.5a.md` §7).
+  *(2026-12-16: 0.3.0a carried them, to `84f79d41`.)*
 - **A keyword is `NITPICK-PARSE-001` at `c9baa9e`** as the name of a field, a variant, a parameter, a `for` binding, a
   module binding or a local that `wild` or `fixed` leads, and a local declared `T:name` is `NITPICK-PARSE-002`; but a
   generic parameter's (bar `comptime`), a variadic's and a macro parameter's name still compiles with one (RX-244).
   Check every planned name against the compiler's `src/frontend/keywords.npk`, those three included
-  (`../done/0.2/0.2.5a.md` §7).
+  (`../done/0.2/0.2.5a.md` §7). (2026-12-16: from landing 136 a generic parameter's, a variadic's and a macro parameter's
+  name is refused too, DEF-258/259; the census at `84f79d41` finds none — cycle 0.3.0a, RX-257.)
 
 ## Subcycles
 
 | # | Topic | Ends with |
 |---|---|---|
-| 0.3.0a | **The adoption of compiler `84f79d41`** (W-31), directly from `c9baa9e`, landings 119 … 177d2v — `bytes.npk`'s two writes through a header's `.ptr`, three probes' wild reads and stores, three moved expectations, CI pinned with its LLVM asset held to a digest; the second layer of refusals it uncovers mended (four `=>! wild` crossings each under its own fail-closed check, `parse_run` re-spelt) — **[`0.3.0a.md`](0.3.0a.md)**, PLANNED 2026-12-15, AMENDED 2026-12-16 to the rulings on PD-196 (top_14) and PD-198 and Q2 (management_167), its decisions PD-191 … PD-201 | regex's own suites on `84f79d41`, counts as run; the old-pin leg on `c9baa9e`; the census against the live rules' §4 |
+| 0.3.0a | **The adoption of compiler `84f79d41`** (W-31), directly from `c9baa9e`, landings 119 … 177d2v — `bytes.npk`'s two writes through a header's `.ptr`, three probes' wild reads and stores, three moved expectations, CI pinned with its LLVM asset held to a digest; the second layer of refusals it uncovers mended (four `=>! wild` crossings each under its own fail-closed check, `parse_run` re-spelt) — **[`0.3.0a.md`](0.3.0a.md)**, RUNNING since 2026-12-16 (planned 2026-12-15, amended 2026-12-16 to the rulings on RX-254 (top_14) and RX-256 and Q2 (management_167)), its decisions RX-249, RX-250, RX-251, RX-252, RX-253, RX-254, RX-255, RX-256, RX-257, RX-258, RX-259 | regex's own suites on `84f79d41`, counts as run; the old-pin leg on `c9baa9e`; the census against the live rules' §4 |
 | 0.3.0 | **The generator** — `tools/gen_unicode.py`, the pinned UCD, the emitted shape — **[`0.3.0.md`](0.3.0.md)**, written at cycle 0.2's close, measured and not rehearsed, its decisions drafted under PD labels for the dispatching seat | tables that regenerate byte-identically |
 | 0.3.1 | **Properties and scripts** — the lookup, UAX #44 loose name matching | every alias in the UCD's own alias files resolves |
 | 0.3.2 | **Perl and POSIX classes** — `UNICODE.md` §3's pinned definitions | `\w` is Annex C, not `[A-Za-z0-9_]` |

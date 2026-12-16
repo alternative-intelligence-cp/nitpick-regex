@@ -389,7 +389,7 @@ jobs:
       # compiler lives in the workbench's gitignored toolchain directory and is
       # not on a runner. The working-pin assertions are the ones that guard a
       # re-pin, and they all run.
-      - name: RX-120's floor, syscaller and difference, asserted at `c9baa9e`
+      - name: RX-120's floor, syscaller and difference, asserted at `84f79d41`
         run: harness/baseline/rx120.sh
 
       # AND THE SUMMARY IS ASSERTED, NOT JUST THE STATUS (RX-180, the ecosystem

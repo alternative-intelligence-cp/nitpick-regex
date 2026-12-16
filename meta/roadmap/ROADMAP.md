@@ -225,6 +225,9 @@ keyword names nothing at that pin; decisions through RX-245.)*
 *(After cycle 0.2.6, the close, at compiler `c9baa9e`: **347** units, no file added; a self-check of **36** cases, 32
 live, and **eleven** tree checks, `check_hir_kinds_total` live; decisions through RX-248; cycle 0.2 archived to
 `done/0.2/`.)*
+*(2026-12-16, cycle 0.3.0a: the pinned compiler is `84f79d41` (landing 177d2v), taken directly from `c9baa9e`, and the three
+figures above are `c9baa9e`'s; the counts at the new pin are the runner's, in the subcycle's record; decisions RX-249 …
+RX-259, CI holding LLVM's asset to its digest among them.)*
 
 **Two probes refuted their own hypothesis**, which is the cycle's best return:
 `probe06b`'s slice return was *expected refused* and is **accepted** (a compiler

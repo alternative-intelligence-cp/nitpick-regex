@@ -38,7 +38,13 @@ pending until cycle 0.5.5 (RX-241 … RX-243, `meta/roadmap/done/0.2/0.2.5.md`);
 and drops made unconditional (RX-244, RX-245, `meta/roadmap/done/0.2/0.2.5a.md`); and its 0.2.6, the close, is done —
 `check_hir_kinds_total` holds every `HirKind` to the code of `hir_build`, the compiler's and the oracle's halves each
 pending on its cycle's box; the literal extraction's two bounds are rows of `SAFETY.md` S-12's table; and a HIR is
-compared by its dump text, no node deriving `Eq` (RX-246 … RX-248, `meta/roadmap/done/0.2/0.2.6.md`). Cycle 0.3,
+compared by its dump text, no node deriving `Eq` (RX-246 … RX-248, `meta/roadmap/done/0.2/0.2.6.md`). *(2026-12-16, cycle 0.3.0a, the adoption of compiler `84f79d41`, directly from `c9baa9e` — landings
+119 … 177d2v — is under way (RX-249 … RX-259): `bytes.npk`'s two writes through a header's `.ptr` are `b.buf[i]` now
+(`NITPICK-TYPE-106` at the old spelling), four `=>! wild uint8->` crossings each stand directly under a fail-closed check
+(`SAFETY.md` S-26, three units each shown to exit 50 with its check deleted), `parse_run` reads `p.c.src`, three probes' wild
+reads and stores are crossed, `probe12b` expects `NITPICK-TYPE-117`, the swap of two `SparseSet` fields through a pointer is a
+rejection fixture, and CI holds LLVM's asset to its digest. What is red and why, and the suites' counts at the new pin, are
+the subcycle's record's and the runner's summary's; nothing is pushed.)* Cycle 0.3,
 Unicode, is next, its first plan, `meta/roadmap/0.3/0.3.0.md`, written at the close.
 Cycle 0.1's 0.1.0, 0.1.0b, 0.1.1, 0.1.1b, 0.1.2, 0.1.3, 0.1.4, 0.1.5, 0.1.6a, 0.1.6b and 0.1.6 are done** — the pieces the parser is written
 in, in `src/syntax/` (RX-171 … RX-175, `meta/roadmap/done/0.1/0.1.0.md`); the adoption of
@@ -485,6 +491,9 @@ evidence.
   across the two pins is read through the compiler's `attrnorm.py` and `dropnorm.py` — and through them no file here
   moved. A callee storing a view it was handed into a holder outside the view's block is `NITPICK-BORROW-002`
   (landing 116), and no file here does.
+  *(2026-12-16, cycle 0.3.0a — RX-257: *"a keyword names nothing"* extends to the three kinds that still compiled with one — from
+  the compiler's landing 136 (DEF-258, DEF-259) a generic parameter's, a variadic's and a macro parameter's name is refused
+  too. The census at `84f79d41` finds none in this tree: 0 `PARSE`/`LEX` reports in 188 roots.)*
 - **A recursion deeper than its stack is a `StackExhausted` trap, not a segfault — and
   the explicit stack stands** (cycle 0.1.2, RX-191, measured at `5fbaf4a`). Since
   `c3bdae2` every emitted function checks its stack before its frame exists (the
@@ -521,6 +530,10 @@ evidence.
   *(Since cycle 0.0.4e, compiler `c970483`, none of that stays open: the loan is
   `NITPICK-TYPE-085` and the generic pass-out `NITPICK-TYPE-047`, and each file named
   above is a refusal in `tests/rejection/` or `tests/probe/refused/` — RX-169.)*
+  *(2026-12-16, cycle 0.3.0a — RX-256, RX-258: *"a write THROUGH a sealed pointer (`b.buf.ptr[0i64] = x` compiles)"* — at
+  `c9baa9e` and before; at `84f79d41` a write through a header's `.ptr[i]` is `NITPICK-TYPE-106` and the write form is
+  `b.buf[i]`, and a header's `.ptr` handed to a builtin with a count that is not the header's own `.len` is
+  `NITPICK-BORROW-011`, spelt `=>! wild uint8->` directly under a check, `SAFETY.md` S-26.)*
 - **An exit status is one byte.** `exit 321` reports 65, silently. Compose
   weights that cannot sum past 255, or print the value and assert on stdout.
 - **`&{…}` interpolates only inside a backtick template.** `"&{k}"` in double
@@ -529,6 +542,14 @@ evidence.
   first way, which is harmless there — the pair measures bytes, not content — and
   is why no program here has ever referenced `npk_int_to_string` (RX-131). *(Both
   retired at cycle 0.1.1b, RX-188.)*
+- **At compiler `84f79d41` (cycle 0.3.0a) four crossings of `bytes.npk` stand each directly under its own check, and the
+  check is what makes them true** (RX-256, RX-258, RX-259; 2026-12-16). A header's `.ptr` passed to a builtin with a count
+  that is not that header's own `.len` is `NITPICK-BORROW-011`; `=>! wild uint8->` asserts what the compiler does not check,
+  and `SAFETY.md` S-26 requires the assertion's check — `if (<count outside the header>) { drop vec_oob(n); }`, the
+  `OutOfBounds` trap every consumer already owes — as the crossing's neighbour in the same block. Three units
+  (`bytes_check_reserve_past_header`, `bytes_check_extend_negative_offset`, `bytes_check_copy_string_past_header`) drive the
+  failing branches through a `Mirror` of `Bytes`' layout and exit 94; with the checks deleted they exit 50, which is how
+  each is told from a decoration. A check that cannot be told from its absence is not a check.
 
 ## Building and testing
 

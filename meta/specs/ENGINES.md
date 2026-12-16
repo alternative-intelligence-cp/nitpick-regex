@@ -60,7 +60,7 @@ three `move`s — of two locals, or of two fields of the `Cache` through a point
 at `c3bdae2`, the second a thousand times (`sparseset_alias_swap.npk`). A
 `SparseSet[2]` indexed by a flipping `int64` also compiles and runs and moves
 nothing; subcycle 0.7.0 chooses between them.)*
-*(2026-12-16, cycle 0.3.0a — PD-196: **the second spelling, two fields of the `Cache` through a pointer, is `NITPICK-TYPE-104` at `84f79d41`** (`../../tests/rejection/sparseset_field_swap_refused.npk`) and three re-spellings are `NITPICK-MOVE-001`; only the three-locals shape compiles (`sparseset_alias_swap.npk`). A `SparseSet[2]` indexed by a flipping `int64` compiled and exited 0 in a scratch run at `84f79d41`, which is a lead and not a unit. How the Pike VM holds two sets, and what R-10's `Cache` is, is `../OPEN_QUESTIONS.md` O-E1.)*
+*(2026-12-16, cycle 0.3.0a — RX-254: **the second spelling, two fields of the `Cache` through a pointer, is `NITPICK-TYPE-104` at `84f79d41`** (`../../tests/rejection/sparseset_field_swap_refused.npk`) and three re-spellings are `NITPICK-MOVE-001`; only the three-locals shape compiles (`sparseset_alias_swap.npk`). A `SparseSet[2]` indexed by a flipping `int64` compiled and exited 0 in a scratch run at `84f79d41`, which is a lead and not a unit. How the Pike VM holds two sets, and what R-10's `Cache` is, is `../OPEN_QUESTIONS.md` O-E1.)*
 
 **Rule R-6 — the set is deduplicated by program counter, and that is what makes
 it linear.** A program counter already in the set is not added again. A

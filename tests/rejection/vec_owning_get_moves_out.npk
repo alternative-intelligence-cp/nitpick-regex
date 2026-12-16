@@ -94,7 +94,7 @@ func:failsafe = int32(Error:e) {
     exit 9i32;
 };
 
-// *(2026-12-16, cycle 0.3.0a -- PD-195: at compiler `84f79d41` five of the thirteen verbs report a second
+// *(2026-12-16, cycle 0.3.0a -- RX-253: at compiler `84f79d41` five of the thirteen verbs report a second
 // code at their call, `NITPICK-TYPE-107` -- "this generic hands a value of wild provenance to a slot of
 // a type parameter's type" -- so the header names it once per site, as B-7b has it. The `TYPE-017`
 // sites are unchanged; this note stands below the body, so it moves no site.)*

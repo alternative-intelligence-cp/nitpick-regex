@@ -295,6 +295,10 @@ worth knowing before it appears in a loop.
   Recommendation now: `matches_next` is the driver; implement the trait only if
   something else asks for it. Still decided at cycle 0.10 — the question is
   narrower, not answered. `meta/OPEN_QUESTIONS.md` carries the full verdict.
+  *(2026-12-16, cycle 0.3.0a — RX-252, D-377: from compiler `84f79d41` a `for` over ANY `Iterator` is `NITPICK-TYPE-117` at the
+  head, so the refusal above is stronger and no longer `NITPICK-BORROW-009`; and `NITPICK-BORROW-009` is reachable there by its
+  own faces — a call to `next` through a pointer binding, a getter or a wrapper road — none a `for` head, which the probe
+  does not reach.)*
   *(Corrected at 0.0.5: the verdict reached `OPEN_QUESTIONS.md` at 0.0.0 and
   never reached the specification, which is the authority — so the document a
   reader is told to trust was the one still waiting for a probe that had

@@ -35,6 +35,8 @@
 //     recorded in `probe12b_for_over_borrow_refused.npk`. It is an excellent
 //     diagnostic: it names the rule and says why, which is more than the
 //     `stack` collision in probe 05 managed.
+//     (2026-12-16, cycle 0.3.0a -- RX-252, D-377: from compiler `84f79d41` the refusal is `NITPICK-TYPE-117` at the
+//     `for` head, for any `Iterator`; the `NITPICK-BORROW-009` above was `950bb1d`'s.)
 //
 // SO O-A1's RECOMMENDATION SURVIVES, BUT ITS REASON DOES NOT. The file said
 // "implement it *and* keep `matches_next`, because the trait gives `for … in`,
@@ -69,6 +71,8 @@ struct:Prog = {
 // *(2026-10-09, cycle 0.2.1a -- RX-230: a READ-ONLY view, `fixed uint8[]`, since compiler
 // `7e91730`: a string's bytes are one (its D-351). The verdict above is unchanged, and
 // `refused/probe12b_for_over_borrow_refused.npk` is still `NITPICK-BORROW-009`.)*
+// *(2026-12-16, cycle 0.3.0a -- RX-252: at `84f79d41` that file is `NITPICK-TYPE-117`, re-baselined under rule 177 and its
+// name kept; and `NITPICK-BORROW-009` is reachable there by its own faces, none a `for` head. This probe is unchanged in code.)*
 struct:Matches = {
     Prog->:re;
     fixed uint8[]:hay;

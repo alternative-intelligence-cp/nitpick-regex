@@ -6903,6 +6903,14 @@ then, and the first comparison takes the derive by default, its cost unpriced.
 
 *Alternatives declined:* **(B)** a subcycle `0.3.0b` — the adoption would not be green until it ran. **(C)** record only — the figures of step 5 stay red. Both were the planner's, before the ruling.
 
+### RX-257 — the harness's source readings stand at `84f79d41`, a dated note records the re-read, and F3's hand-on clauses past landing 136 are closed in the README by a dated line
+
+**2026-12-16, cycle 0.3.0a (the plan's PD-199, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules.
+
+**The decision.** **The harness's source readings stand; a dated note records the re-read at `84f79d41`** (`lexical.py`, `treecheck.py`, `harness/README.md`, `rx120.sh`'s `PIN`), and F3's hand-on clauses past landing 136 are closed in the README by a dated line: the measure shows 0 `PARSE-001`/`-002` and no numeral ending in `_`.
+
+*Alternatives declined:* *Mirroring DEF-190 in `lexical.py`* — the compiler refuses such a numeral before any harness reading matters, and no source here has one. *Leaving the README's *"still compiles with one"* unannotated* — it is false from landing 136 (live rules, §1's `PARSE-001`).
+
 ### RX-258 — the check beside each `=>! wild` crossing is `if (<count outside the header>) { drop vec_oob(n); }`, directly above it, and `SAFETY.md` gets S-26
 
 **2026-12-16, cycle 0.3.0a (the plan's PD-200, `meta/roadmap/0.3/0.3.0a.md` §2), at compiler `84f79d41`, from `c9baa9e`** — numbered at the rebuild (`s1-nregex-0.3.0a-rebuild`), by the dispatching seat's naming, and not in worker 1's first commits, which carried the work without its decisions (RX-002); the text is the plan's, every alternative kept, and the plan's §-numbers and "live rules" line numbers refer to it and to the workbench's live rules.

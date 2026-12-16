@@ -7,7 +7,7 @@
 // `move`s THROUGH A POINTER -- the swap `ENGINES.md` R-5 draws (RX-161) of the `Cache` R-10 holds them in. At compiler `84f79d41`
 // `move` takes an owning place and a place through a plain pointer stands nearest storage whose owner
 // is not this frame (D-065, DEF-416): `NITPICK-TYPE-104` at the second and third `move`. Three other
-// spellings are `NITPICK-MOVE-001` (`meta/roadmap/0.3/0.3.0a.md` section 1.5). RULED (A), PD-196.
+// spellings are `NITPICK-MOVE-001` (`meta/roadmap/0.3/0.3.0a.md` section 1.5). RULED (A), RX-254.
 // OPEN QUESTION for 0.7.0: how the engine holds two sets -- `meta/OPEN_QUESTIONS.md` O-E1.
 mod:sparseset_field_swap_refused;
 

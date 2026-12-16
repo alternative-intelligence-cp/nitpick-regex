@@ -2,7 +2,7 @@
 //
 // `Bytes` -- THE CHECK DIRECTLY ABOVE A `wild` CROSSING FAILS CLOSED: `bytes_extend`'s `mcpy`, an offset below the header's start.
 //
-// PD-198, `SAFETY.md` S-26: `src/core/bytes.npk`'s `bytes_extend` (its `mcpy`, offset `b.len`) crosses `b.buf.ptr` with `=>! wild uint8->`
+// RX-256, `SAFETY.md` S-26: `src/core/bytes.npk`'s `bytes_extend` (its `mcpy`, offset `b.len`) crosses `b.buf.ptr` with `=>! wild uint8->`
 // (D-223, D-019) and asserts the count is inside the header's body; the check just above it is what makes
 // the assertion true, and it traps `OutOfBounds` (94, this file's arm) where it fails. A count outside a
 // header cannot be reached through `bytes.npk`'s own verbs (`len` is `sealed`, `buf` `hidden`), so this

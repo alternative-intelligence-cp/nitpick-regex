@@ -15,7 +15,7 @@
 //   2. two FIELDS of a struct reached through a pointer -- the `Cache` shape
 //      (`ENGINES.md` R-5, RX-161; R-10's `Cache` holds the sets) -- flipped a thousand times.
 //
-// *(2026-12-16, cycle 0.3.0a -- PD-196, ruled (A) by top_14: THIS UNIT HOLDS SHAPE 1 ONLY. At compiler
+// *(2026-12-16, cycle 0.3.0a -- RX-254, ruled (A) by top_14: THIS UNIT HOLDS SHAPE 1 ONLY. At compiler
 // `84f79d41` shape 2 is `NITPICK-TYPE-104` at both moves through the pointer (D-065, DEF-416), and no
 // re-spelling is accepted; it is `tests/rejection/sparseset_field_swap_refused.npk`, and the question
 // of how the Pike VM holds two sets is `meta/OPEN_QUESTIONS.md` O-E1, handed to 0.7.0.)*

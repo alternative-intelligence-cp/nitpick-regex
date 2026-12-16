@@ -48,7 +48,9 @@ makes the guarantee below possible.
 > with and a literal every match holds — each one only where it is certain, so a pattern it cannot read is searched slower,
 > never wrongly. Cycle 0.2.5a moved the pinned compiler to `c9baa9e`, which refuses a keyword as a field's name: the
 > parser's explicit stack is `frames` now, and nothing else the library holds moved. Cycle 0.2.6 closed the cycle: a
-> tree check holds every kind of HIR node to the code that builds it, and a HIR is compared by its text. Cycle 0.3,
+> tree check holds every kind of HIR node to the code that builds it, and a HIR is compared by its text. Cycle 0.3.0a, under way
+> (2026-12-16), moves the pinned compiler to `84f79d41`: four writes inside the byte buffer stand each under its own check,
+> and CI holds LLVM's download to its digest. Cycle 0.3,
 > Unicode, is next.
 > Nothing matches a pattern yet.
 > The specification set is in [`meta/specs/`](meta/specs/) and the plan in

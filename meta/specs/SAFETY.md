@@ -373,7 +373,7 @@ subtraction where the divisor is not a power of two. `tests/` may divide freely
 literals before scanning, because the file most likely to break such a check is
 the one that documents the rule.
 
-**Rule S-26 (PD-198, the live rules' Addendum E, D-223 and D-019) — a `=>! wild uint8->` in `src/` stands DIRECTLY under a
+**Rule S-26 (RX-256, the live rules' Addendum E, D-223 and D-019) — a `=>! wild uint8->` in `src/` stands DIRECTLY under a
 runtime check of its count against every header the builtin reads, and the check fails CLOSED.** A header's `.ptr` enters
 a builtin's `wild` slot uncast only with that header's own `.len` as the count; `src/core/bytes.npk` hands `mcpy` and
 `string_from_bytes` a count that is `Bytes.len` or a sum with it, so each crossing *asserts* what the compiler does not
@@ -520,6 +520,10 @@ than a style note:**
   controls — so it is the second-most exposed accessor here and it was outside
   this rule until the `buffer` row was added.
   Before this rule that pair was tidiness; it is now the only bounds check.
+  *(2026-12-16, cycle 0.3.0a — RX-256, RX-258: at compiler `84f79d41` a write through a header's `.ptr[i]` is
+  `NITPICK-TYPE-106` and its spelling is `x[i]`, `b.buf[i]`; a header's `.ptr` handed to a builtin with a count that is not
+  the header's own `.len` is `NITPICK-BORROW-011`, and its spelling is `=>! wild uint8->` directly under a check — rule S-26,
+  below.)*
   **The tree check named twice above is `check_accessor_confinement`, and it did
   not exist until cycle 0.0.5** — this rule asserted an enforcement for five
   subcycles while `treecheck.ALL` held four checks and neither of them. It runs
@@ -782,7 +786,7 @@ owner is move-only (TYPE-046). A struct holding a `Vec` owns by containment:
 |---|---|
 | `Vec<T>:w = v;`, `SparseSet:t = s;`, a struct holding a `Vec` copied | `NITPICK-TYPE-046` — the five copy fixtures in `../../tests/rejection/` |
 | `Vec<T>:w = move(v);`; a struct built by moving a `Vec` in, then moved | compiles and runs; `v` is invalid after (D-065) — `../../tests/unit/vec_moves.npk` |
-| two `SparseSet`s swapped: three `move`s, of locals or of fields through a pointer | of **locals**: compiles and runs — `../../tests/unit/sparseset_alias_swap.npk`; `ENGINES.md` R-5. Of **fields through a pointer**: `NITPICK-TYPE-104` at `84f79d41` (D-065, DEF-416) — `../../tests/rejection/sparseset_field_swap_refused.npk`; *(2026-12-16, cycle 0.3.0a, PD-196: the row said "compiles and runs" of both shapes, true at `c9baa9e`)* |
+| two `SparseSet`s swapped: three `move`s, of locals or of fields through a pointer | of **locals**: compiles and runs — `../../tests/unit/sparseset_alias_swap.npk`; `ENGINES.md` R-5. Of **fields through a pointer**: `NITPICK-TYPE-104` at `84f79d41` (D-065, DEF-416) — `../../tests/rejection/sparseset_field_swap_refused.npk`; *(2026-12-16, cycle 0.3.0a, RX-254: the row said "compiles and runs" of both shapes, true at `c9baa9e`)* |
 | a `Vec`'s content copied | element by element into a fresh `Vec`, which shares no block — `vec_moves.npk`; `ENGINES.md` R-8 |
 | `f(v)`, where `f` takes `Vec<T>` by value | compiles WITHOUT `move`: the parameter is a LOAN (D-065, D-183), and `move` of it is `NITPICK-TYPE-047`. `vec_get` is one; since 0.0.4e it keeps that parameter and takes `T: Pod` (RX-168; the prelude's `T: Copy` since 0.1.0b, RX-177), and the loan is read-only |
 | a callee freeing or growing through its loan's address, `vec_free(@v)`, `vec_push(@v, x)` | **refused `NITPICK-TYPE-085` at `c970483`**, at the `@` (DEF-102). Through `c3bdae2` it compiled, and the caller's header named a released block — `vec_alias_param_free`, `vec_alias_param_grow`, `sparseset_alias_param_free`, rejection fixtures since 0.0.4e |

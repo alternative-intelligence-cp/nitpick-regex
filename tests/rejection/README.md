@@ -80,7 +80,7 @@ under the same names:
 - **`sparseset_alias_double_free.npk`** — a `SparseSet` and its copy both freed: 95.
 - **`sparseset_alias_read_after_free.npk`** — through the copy a member read ABSENT while the count said one.
 
-And two `SparseSet` fields swapped through a pointer (PD-196, 2026-12-16):
+And two `SparseSet` fields swapped through a pointer (RX-254, 2026-12-16):
 
 - **`sparseset_field_swap_refused.npk`** — `NITPICK-TYPE-104` at both moves through the pointer, `84f79d41`; `c9baa9e` compiled it.
 
@@ -88,6 +88,10 @@ And `buf` is `hidden` (RX-163):
 
 - **`bytes_buf_ptr_write.npk`** — `NITPICK-TYPE-080`. A consumer's
   `b.buf.ptr[0i64] = 65u8;` wrote into the body through the sealed field until 0.0.4d.
+  *(2026-12-16, cycle 0.3.0a — RX-256: inside the module, at `84f79d41`, a write through a header's `.ptr[i]` is
+  `NITPICK-TYPE-106`, its spelling `x[i]`; and a header's `.ptr` handed to a builtin with a count that is not its own `.len` is
+  `NITPICK-BORROW-011`, spelt `=>! wild uint8->` under a check — `SAFETY.md` S-26. This fixture's refusal is the sealed
+  field's, and is not either.)*
 
 **Each is a test of the marker or the qualifier and not of its file, and the
 controls say so** (`../../meta/roadmap/done/0.0/0.0.4d.md` step 5): against the tree
