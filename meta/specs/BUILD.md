@@ -759,6 +759,7 @@ differs fails the run, as the compiler defect it would be; the binary rows stay
 prints. What follows is RX-141's reasoning, kept as the record of why it waited.)*
 *(2026-10-09, cycle 0.2.1a: notice 103's row since then, `b79f89c5…` / 31 527 001 B at `7e91730`.)*
 *(2026-10-16, cycle 0.2.5a: notice 118's row since then, `1f48a31a…` / 31 731 079 B at `c9baa9e`.)*
+*(2026-12-16, cycle 0.3.0a, RX-255: the row since then is DERIVED, `f31c741f…ddf` / 40,468,808 B at `84f79d41` — the pinned `npkc` compiling the compiler's own `src/npkc.npk`, as `meta/roadmap/0.3/0.3.0a.md` §1.9 measured it. The runner's own is unread, because nothing is pushed; a difference at CI's first run is a compiler finding, not a pin to bump.)*
 
 **RX-141.** `.github/workflows/ci.yml` digests the compiler's emission
 (`.internal/quickemit/npkc.ll`) on every run and **prints** it, for the

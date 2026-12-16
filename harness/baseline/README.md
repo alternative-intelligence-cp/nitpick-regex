@@ -79,6 +79,8 @@ have removed (RX-148).
 here is a **prelude change** in a moving compiler, not a library change, and it
 belongs in its own commit where a reviewer sees it as a one-line diff.
 
+*(2026-12-16, cycle 0.3.0a, RX-257: `rx120.sh`'s `PIN` is `84f79d41` since then, and the harness's run at that pin held its asserted leg, `ok    rx120` in the full run's output, 355/355 GREEN; the list of pins above stops at `c9baa9e` and is not rewritten.)*
+
 ## `PENDING.txt` — the other reviewed list
 
 Not about the floor; it lives here because this is where the harness keeps the
