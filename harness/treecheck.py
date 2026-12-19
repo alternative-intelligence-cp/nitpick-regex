@@ -345,6 +345,7 @@ _CMP_LITERAL = re.compile(
 # moves only in §4. An integer literal is read as this reader reads it.)*
 # *(2026-12-16, cycle 0.3.0a -- RX-257: re-read at `84f79d41`. The compiler's DEF-190 refuses a numeral whose digit run ends
 # in `_`; `num_scan` and `num_width_of` are read as before, the refusal is not mirrored, and no source here has such a numeral.)*
+# *(2026-12-19, the re-pin to `934cb5c2`: the compiler's `numeric.npk` and `LEXICAL_REFERENCE.md` are unchanged between `84f79d41` and `934cb5c2`; `git -C <compiler> diff --stat 84f79d41 934cb5c2 -- src/frontend/numeric.npk meta/specs/LEXICAL_REFERENCE.md` prints nothing.)*
 _NUM = r"[0-9][0-9A-Za-z_]*"
 _WIDTH = re.compile(r"(?:[iu](?:8|16|32|64|128|256|512|1024|2048|4096)|tbb(?:8|16|32|64|128|256)"
                     r"|f(?:32|64|128)|tfp(?:32|64|128|256)|dim256|char(?:8|16|32))$")

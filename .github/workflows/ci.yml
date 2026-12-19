@@ -96,7 +96,7 @@ permissions:
   contents: read
 
 env:
-  # ../BOARD.md's pinned toolchain, by FULL sha. `84f79d41` is the short form
+  # ../BOARD.md's pinned toolchain, by FULL sha. `934cb5c2` is the short form
   # used in the roadmap and the transcripts.
   #
   # BUMPED 2026-09-06 FROM `950bb1d`, WHICH WAS 57 COMMITS AND TWO RE-PINS
@@ -147,7 +147,7 @@ env:
   # tree: at `84f79d41` the old tree is 62 of 188 roots compiling, and the adopted tree compiles
   # every root but the expected refusals; LLVM stays 20.1.8. The digest of LLVM's asset is held
   # below (RX-255).
-  NITPICK_COMMIT: 84f79d41956c7264b1c4d2f0c6a1a1941cf67d35
+  NITPICK_COMMIT: 934cb5c2bbb03c7e7d8886961cd4c083a0105cd1
   # THE EMISSION AT THAT COMMIT, as the compiler's own build recorded it -- notice
   # 118's `npkc.ll` row, in the workbench's `.internal/toolchain/c9baa9e/PIN.md` (notice
   # 103's, `7e91730`'s, until cycle 0.2.5a; notice 82's, `5fbaf4a`'s, until cycle 0.2.1a).
@@ -161,8 +161,12 @@ env:
   # compiler's own `src/npkc.npk`, 40,468,808 bytes -- `meta/roadmap/0.3/0.3.0a.md` section 1.9. The
   # runner's own emission is read at CI's first run; a difference there is a compiler finding, not a
   # number to paste in.)*
-  NPKC_LL_SHA256: f31c741f0768e5b5c75c129eab321107b2ec817a958b273d3d3972423e2d0ddf
-  NPKC_LL_BYTES: 40468808
+  # *(2026-12-19, the re-pin to `934cb5c2`: from `934cb5c2` the row is `PIN.md`'s, by the BUILD road (`npkg build`),
+  # copied by script. The derived row above was the bare-`npkc` road, which CI does not run: at `84f79d41` CI's own
+  # emission printed `npkc.ll` 40513377 bytes `82d359d5d3592c21`, the BUILD-road row byte for byte, against the derived
+  # 40,468,808 B (run 50507853141), so the assert failed on the row, not on the compiler.)*
+  NPKC_LL_SHA256: cf5b4dc79c0c92181d7f377b47ce524f6e86032041a89430ecd1dfd844562686
+  NPKC_LL_BYTES: 40594888
   # nitpick.toml [toolchain] llvm. Exact patch release: a patch may change
   # instruction selection, which is why the manifest names three digits.
   # 20.1.2 until cycle 0.2.1a (RX-231, the compiler's D-349); upstream publishes
@@ -389,7 +393,7 @@ jobs:
       # compiler lives in the workbench's gitignored toolchain directory and is
       # not on a runner. The working-pin assertions are the ones that guard a
       # re-pin, and they all run.
-      - name: RX-120's floor, syscaller and difference, asserted at `84f79d41`
+      - name: RX-120's floor, syscaller and difference, asserted at `934cb5c2`
         run: harness/baseline/rx120.sh
 
       # AND THE SUMMARY IS ASSERTED, NOT JUST THE STATUS (RX-180, the ecosystem

@@ -126,6 +126,7 @@ are BL-9's three routes through the whole runner.
 *(And at `7e91730`: the re-read above moved nothing it holds -- cycle 0.2.1a, RX-231.)*
 *(And at `c9baa9e`: nor there -- cycle 0.2.5a, RX-245.)*
 *(And at `84f79d41`: nor there -- cycle 0.3.0a, RX-257.)*
+*(And at `934cb5c2`: unchanged between `84f79d41` and `934cb5c2` -- 2026-12-19, the re-pin; `git -C <compiler> diff --stat 84f79d41 934cb5c2 -- src/frontend/lexer.npk src/frontend/numeric.npk src/frontend/escapes.npk src/frontend/num_width.npk src/frontend/parse_decl.npk meta/specs/LEXICAL_REFERENCE.md` prints nothing.)*
 """
 import os
 import re
