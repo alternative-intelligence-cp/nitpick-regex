@@ -49,7 +49,7 @@
 # which is where the workbench keeps them.
 set -u
 
-PIN=934cb5c2    # 84f79d41 until 2026-12-19, the re-pin (0 changes over 3,281 tracked .npk files, measured); c9baa9e until cycle 0.3.0a (the same 5, 6 and {npk_sys6} at both, measured); 7e91730 until cycle 0.2.5a, 2026-10-16 (RX-245): the same 5, 6 and {npk_sys6} at both
+PIN=f3143f65    # 934cb5c2 until 2026-12-24, the re-pin (the same 5, 6 and {npk_sys6} at both, measured); 84f79d41 until 2026-12-19, the re-pin (0 changes over 3,281 tracked .npk files, measured); c9baa9e until cycle 0.3.0a (the same 5, 6 and {npk_sys6} at both, measured); 7e91730 until cycle 0.2.5a, 2026-10-16 (RX-245): the same 5, 6 and {npk_sys6} at both
                # (and 5fbaf4a until cycle 0.2.1a, 2026-10-09, RX-231)
 OLD_PIN=950bb1d
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
